@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffd6e9">
+<title>Nonty's Strawberry Kingdom 🍓</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ff8fbd;
+  --deep:#d94d8e;
+  --light:#fff0f7;
+  --text:#984c73;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:'Cairo',sans-serif;
+  color:var(--text);
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 15% 10%,#fff 0%,transparent 30%),
+    radial-gradient(ellipse at 90% 50%,#f8c8e8 0%,transparent 35%),
+    linear-gradient(160deg,#fff0f7,#ffd7e9 50%,#f7e5ff);
+}
+
+button{font-family:inherit;cursor:pointer}
+button:active{transform:scale(.95)}
+
+#sky{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.star{
+  position:absolute;
+  color:white;
+  text-shadow:0 0 12px #ff9ecb;
+  animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.25;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.3)}
+}
+
+.cloud{
+  position:absolute;
+  font-size:65px;
+  opacity:.55;
+  animation:cloudMove 28s linear infinite;
+}
+
+@keyframes cloudMove{
+  from{transform:translateX(-150px)}
+  to{transform:translateX(110vw)}
+}
+
+.container{
+  position:relative;
+  z-index:2;
+  max-width:900px;
+  margin:auto;
+  padding:25px 15px 65px;
+}
+
+.top-decor{
+  font-size:29px;
+  letter-spacing:5px;
+  animation:softFloat 3s infinite ease-in-out;
+}
+
+h1{
+  font-size:clamp(30px,7vw,55px);
+  color:#ee65a1;
+  text-shadow:3px 4px 0 white,0 8px 20px #ed83b477;
+  margin:13px 0;
+  animation:titleFloat 3s infinite ease-in-out;
+}
+
+@keyframes titleFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+.subtitle{
+  color:#a44e78;
+  font-size:16px;
+}
+
+@keyframes softFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-9px)}
+}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  margin:25px auto;
+  padding:30px 15px;
+  border:3px solid white;
+  border-radius:38px;
+  background:
+    radial-gradient(circle at 50% 0%,#fff 0%,transparent 55%),
+    linear-gradient(145deg,#ffe8f3dd,#f6dfffdd);
+  box-shadow:0 15px 40px #dc80ad55;
+}
+
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  width:130px;
+  height:130px;
+  background:#ffffff55;
+  border-radius:50%;
+  filter:blur(3px);
+}
+
+.hero:before{top:-70px;right:-40px}
+.hero:after{bottom:-75px;left:-30px}
+
+.castle{
+  font-size:65px;
+  display:block;
+  animation:softFloat 4s infinite;
+}
+
+.characters{
+  display:flex;
+  justify-content:center;
+  align-items:end;
+  gap:15px;
+  margin:10px 0;
+}
+
+.bear{
+  font-size:clamp(95px,22vw,145px);
+  display:inline-block;
+  transform-origin:bottom center;
+  animation:dance .85s infinite alternate ease-in-out;
+  filter:drop-shadow(0 9px 5px #c56a9955);
+}
+
+.bunny{
+  font-size:68px;
+  display:inline-block;
+  animation:hop 1.3s infinite ease-in-out;
+}
+
+@keyframes dance{
+  from{transform:rotate(-11deg) translateY(0)}
+  to{transform:rotate(11deg) translateY(-12px)}
+}
+
+@keyframes hop{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-17px) rotate(8deg)}
+}
+
+.welcome{
+  color:#df5794;
+  font-size:21px;
+  font-weight:900;
+  margin:12px 0;
+}
+
+.hero p{line-height:2}
+
+.btn{
+  border:0;
+  padding:13px 23px;
+  margin:8px 5px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff9bc5,#ee5e9c);
+  color:white;
+  font-size:15px;
+  font-weight:900;
+  box-shadow:0 7px 17px #e76d9b55;
+  transition:.25s;
+}
+
+.btn:hover{transform:translateY(-3px) scale(1.04)}
+
+.btn-white{
+  background:white;
+  color:#e45c97;
+}
+
+.section{
+  position:relative;
+  margin:27px auto;
+  padding:24px 16px;
+  border:2px solid white;
+  border-radius:30px;
+  background:#ffffffa8;
+  box-shadow:0 10px 28px #e88bb933;
+  backdrop-filter:blur(7px);
+}
+
+.section h2{
+  color:#e95b98;
+  font-size:23px;
+  margin-bottom:12px;
+}
+
+.section p{line-height:2}
+
+.decor-line{
+  color:#f18db9;
+  font-size:24px;
+  margin:12px;
+}
+
+.strawberry-row{
+  font-size:27px;
+  letter-spacing:5px;
+  margin:12px 0;
+  animation:softFloat 3s infinite;
+}
+
+#letter{
+  display:none;
+  text-align:right;
+  white-space:pre-line;
+  line-height:2.15;
+  font-size:16px;
+  color:#985071;
+  background:
+    linear-gradient(#fff,#fff9),
+    repeating-linear-gradient(transparent 0px,transparent 34px,#f8d7e7 35px);
+  border:2px dashed #f1a4c6;
+  padding:23px 18px;
+  border-radius:20px;
+  margin-top:18px;
+  animation:appear .8s;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.game-area{
+  background:#ffe7f1;
+  border:2px dashed #f3a4c7;
+  border-radius:23px;
+  padding:17px 10px;
+  margin-top:14px;
+}
+
+#score{
+  color:#e34e91;
+  font-size:22px;
+  font-weight:900;
+}
+
+#hearts{
+  min-height:65px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:10px;
+}
+
+.heart{
+  display:inline-block;
+  font-size:37px;
+  padding:7px;
+  cursor:pointer;
+  animation:heartFloat 1s infinite alternate;
+}
+
+@keyframes heartFloat{
+  to{transform:translateY(-8px) rotate(10deg)}
+}
+
+#secret{
+  display:none;
+  background:#fff;
+  padding:20px;
+  border:2px dashed #f2a0c4;
+  border-radius:20px;
+  color:#d84f91;
+  font-size:19px;
+  line-height:2;
+  animation:appear .8s;
+}
+
+.wish{
+  font-size:65px;
+  margin:12px;
+  animation:softFloat 3s infinite;
+}
+
+/* الشخصيات والفراولات الطايرة */
+.flying{
+  position:fixed;
+  z-index:3;
+  pointer-events:none;
+  font-size:25px;
+  animation:fly 8s linear forwards;
+}
+
+@keyframes fly{
+  from{transform:translateY(110vh) rotate(0)}
+  to{transform:translateY(-15vh) rotate(360deg)}
+}
+
+/* الدباديب الطايرة رجعت 🧸 */
+.flying-teddy{
+  position:fixed;
+  z-index:4;
+  pointer-events:none;
+  font-size:38px;
+  filter:drop-shadow(0 5px 7px #d96b9b66);
+  animation:teddyFly 10s linear forwards;
+}
+
+@keyframes teddyFly{
+  0%{
+    transform:translateX(-100px) translateY(0) rotate(-15deg);
+  }
+  20%{
+    transform:translateX(20vw) translateY(-35px) rotate(12deg);
+  }
+  40%{
+    transform:translateX(40vw) translateY(20px) rotate(-12deg);
+  }
+  60%{
+    transform:translateX(60vw) translateY(-30px) rotate(12deg);
+  }
+  80%{
+    transform:translateX(80vw) translateY(20px) rotate(-10deg);
+  }
+  100%{
+    transform:translateX(110vw) translateY(-15px) rotate(15deg);
+  }
+}
+
+.burst{
+  position:fixed;
+  z-index:99;
+  pointer-events:none;
+  animation:burst 1.15s ease-out forwards;
+}
+
+@keyframes burst{
+  to{
+    transform:translate(var(--x),var(--y)) scale(.2) rotate(220deg);
+    opacity:0;
+  }
+}
+
+.footer{
+  margin-top:35px;
+  color:#bd6790;
+  font-size:14px;
+  line-height:2;
+}
+
+.footer strong{color:#e45c97}
+
+@media(max-width:480px){
+  .section{padding:21px 12px}
+  .welcome{font-size:18px}
+  #letter{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky">
+  <div class="cloud" style="top:8%;animation-delay:-4s">☁️</div>
+  <div class="cloud" style="top:35%;animation-delay:-15s">☁️</div>
+  <div class="cloud" style="top:75%;animation-delay:-9s">☁️</div>
+</div>
+
+<main class="container">
+
+  <div class="top-decor">🍓 🎀 🍓 🌸 🍓 🦋 🍓</div>
+
+  <h1>Nonty's Candy World</h1>
+
+  <p class="subtitle">
+    🍓 مملكة الفراولة الخاصة بأجمل نونتي 🥹💗
+  </p>
+
+  <div class="strawberry-row">
+    🍓 🍓 🍓 🍓 🍓
+  </div>
+
+  <section class="hero">
+    <span class="castle">🏰</span>
+
+    <div class="characters">
+      <div class="bear">🧸</div>
+      <div class="bunny">🐰</div>
+    </div>
+
+    <div class="welcome">
+      أهلاً يا نونتي يا أميرة قلب لولو! 🥹👑💗
+    </div>
+
+    <p>
+      الدبدوب مستنيكي من زمان عشان يفرحك 😂💕🧸
+      <br>
+      والأرنب محضّرلك مفاجأة صغيرة 🐰🎀
+      <br>
+      وفي فراولة كتير عشان بتحبيها 🍓🍓🍓
+    </p>
+
+    <button class="btn" onclick="greet()">
+      دوسي هنا يا نونتي 💗
+    </button>
+  </section>
+
+  <div class="decor-line">
+    🍓 🌷 ✨ 🦋 ✨ 🌷 🍓
+  </div>
+
+  <section class="section">
+    <div class="strawberry-row">🍓 🍓 🍓</div>
+    <h2>💌 جواب صغير من لولو 🥹</h2>
+    <p>في كلام كتير جوا القلب مستنيكي تقريه... 🥺💕</p>
+
+    <button class="btn" onclick="openLetter()">
+      افتحي جوابك يا نونتي 💌🎀
+    </button>
+
+    <div id="letter">
+عاوز اقولك حاجه ممكن متتخيلهاش 🥹💗
+
+بس انتي اكتر حد لمس قلبي من غير ما يقصد 🥺💕 كل مره بتكلم معاكي بحس اني بهرب من تعب الدنيا 🌍، وان صوتك هو المكان الوحيد اللي بستريح فيه 🫂💗
+
+بحس اني لقيت نفسي فيكي 🥹❤️ كل تفاصيلك بتخليني اصدق اني في حب حقيقي لسه موجود 💞
+
+بحبك لأنك مش بس وجودك مريح، لا انتي الأمان كله 🏡💗
+
+بحبك لأنك بتفهميني من غير ما اتكلم 🥺، بحبك لأنك دايماً السبب الوحيد في ضحكتي 😂❤️
+
+بحبك لأنك علمتيني ازاي احب وانا مطمن اني مش هتوجع 🫶🏻💕
+
+بحبك لأنك بقيتي الحاجة اللي بتديني معنى لكل يوم عايشه 🌷✨
+
+انتي مش عادية... انتي الحياة اللي كنت مستنيها 🥹💍❤️
+
+                — من لولو إلى نونتي 🎀💗
+    </div>
+  </section>
+
+  <div class="strawberry-row">
+    🍓 🍰 🍓 🍰 🍓
+  </div>
+
+  <section class="section">
+    <h2>💗 لعبة جمع القلوب</h2>
+    <p>اجمعي 10 قلوب عشان تفتحي المفاجأة! 🥹💞</p>
+
+    <div class="game-area">
+      <div id="score">القلوب: 0 / 10</div>
+      <div id="hearts"></div>
+
+      <button class="btn" onclick="newHeart()">
+        هاتولي قلب 😂💗
+      </button>
+    </div>
+
+    <div id="secret">
+      🎉 يااااااااه كسبتي يا نونتي! 🎉
+      <br>
+      المفاجأة بتقولك إن في قلب واحد هنا بيحبك جداً... 🥹💕
+      <br>
+      وده قلب لولو 🌚❤️
+      <br>
+      🧸🐰🌸🦋🎀💗
+      <br>
+      <div class="strawberry-row">🍓 🍓 🍓 🍓</div>
+      <button class="btn" onclick="magic()">
+        اضغطي للمزيد من السحر ✨
+      </button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="strawberry-row">🍓 🍓 🍓</div>
+    <h2>🌷 أمنية الدبدوب</h2>
+
+    <p>
+      يتمنى يشوف نونتي دايماً مبسوطة وضحكتها منورة الدنيا 💗🥹
+    </p>
+
+    <div class="wish">🧸 🌹 🦋 🐰</div>
+
+    <button class="btn btn-white" onclick="magic()">
+      اعملي سحر يا نونتي ✨🪄
+    </button>
+  </section>
+
+  <div class="strawberry-row">
+    🍓 🍓 🍓 🍓 🍓
+  </div>
+
+  <div class="footer">
+    Made with love by <strong>Lolo</strong> 💗
+    <br>
+    Nonty is the sweetest part of this world 🎀🦋
+    <br>
+    حكاية صغيرة... بس غالية على قلب لولو 🥹
+    <br>
+    🍓 Strawberry kisses for Nonty 🍓
+  </div>
+
+</main>
+
+<script>
+const emojis=[
+  "🍓","🍓","🍓","🍓","🍓",
+  "💗","💕","🌸","🌷","🦋",
+  "🎀","🐰","🧸","🌹","✨",
+  "💖","🐣","💐","🥹","❤️",
+  "🍓","🍓","🍓","🍓","🍓",
+  "🍰","🧁","🍬","🍭","💞"
+];
+
+// إنشاء النجوم
+const sky=document.getElementById("sky");
+
+for(let i=0;i<35;i++){
+  const star=document.createElement("span");
+  star.className="star";
+  star.textContent="✦";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.fontSize=(8+Math.random()*13)+"px";
+  star.style.animationDelay=Math.random()*3+"s";
+  sky.appendChild(star);
+}
+
+// انفجارات الإيموجيز والفراولة
+function burst(x,y){
+  for(let i=0;i<38;i++){
+    const item=document.createElement("span");
+    item.className="burst";
+
+    item.textContent=
+      emojis[Math.floor(Math.random()*emojis.length)];
+
+    item.style.left=x+"px";
+    item.style.top=y+"px";
+    item.style.fontSize=(20+Math.random()*22)+"px";
+
+    const angle=Math.random()*Math.PI*2;
+    const distance=80+Math.random()*210;
+
+    item.style.setProperty(
+      "--x",Math.cos(angle)*distance+"px"
+    );
+
+    item.style.setProperty(
+      "--y",Math.sin(angle)*distance+"px"
+    );
+
+    document.body.appendChild(item);
+
+    setTimeout(()=>item.remove(),1200);
+  }
+}
+
+// الضغط على أي مكان يعمل انفجار
+document.addEventListener("click",e=>{
+  burst(e.clientX,e.clientY);
+});
+
+function openLetter(){
+  const letter=document.getElementById("letter");
+  letter.style.display="block";
+
+  letter.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+
+  magic();
+}
+
+function greet(){
+  alert(
+    "نونتييي! 🥹💗 الدبدوب بيقولك انتي أحلى أميرة في العالم 🎀🧸 ولولو بيقولك بحبك يا نونتي! 🌷🍓"
+  );
+
+  magic();
+}
+
+// انفجارات متتالية
+function magic(){
+  for(let i=0;i<22;i++){
+    setTimeout(()=>{
+      burst(
+        Math.random()*window.innerWidth,
+        Math.random()*window.innerHeight
+      );
+    },i*90);
+  }
+}
+
+// شخصيات وفراولات طايرة
+function flyCharacter(){
+  const item=document.createElement("span");
+  item.className="flying";
+
+  item.textContent=Math.random()<0.65
+    ? "🍓"
+    : emojis[Math.floor(Math.random()*emojis.length)];
+
+  item.style.left=Math.random()*95+"vw";
+  item.style.animationDuration=(6+Math.random()*5)+"s";
+
+  document.body.appendChild(item);
+
+  setTimeout(()=>item.remove(),11000);
+}
+
+setInterval(flyCharacter,300);
+
+// الدباديب الطايرة 🧸💗
+function flyTeddy(){
+  const teddy=document.createElement("span");
+  teddy.className="flying-teddy";
+
+  const bears=["🧸","🐻","🧸","🐻‍❄️","🧸"];
+
+  teddy.textContent=
+    bears[Math.floor(Math.random()*bears.length)];
+
+  teddy.style.top=(8+Math.random()*78)+"vh";
+  teddy.style.animationDuration=(9+Math.random()*5)+"s";
+
+  // أحياناً الدبدوب يظهر بحجم أكبر
+  teddy.style.fontSize=(30+Math.random()*17)+"px";
+
+  // عكس اتجاه الحركة بشكل عشوائي
+  if(Math.random()<0.5){
+    teddy.style.left="auto";
+    teddy.style.right="-100px";
+    teddy.style.animationName="teddyFlyReverse";
+  }
+
+  document.body.appendChild(teddy);
+
+  setTimeout(()=>teddy.remove(),15000);
+}
+
+// حركة الدباديب من اليمين للشمال
+const reverseStyle=document.createElement("style");
+reverseStyle.textContent=`
+@keyframes teddyFlyReverse{
+  0%{transform:translateX(100px) translateY(0) rotate(15deg)}
+  25%{transform:translateX(-25vw) translateY(-35px) rotate(-12deg)}
+  50%{transform:translateX(-55vw) translateY(20px) rotate(12deg)}
+  75%{transform:translateX(-80vw) translateY(-30px) rotate(-12deg)}
+  100%{transform:translateX(-110vw) translateY(0) rotate(15deg)}
+}`;
+document.head.appendChild(reverseStyle);
+
+// ظهور الدباديب باستمرار
+setInterval(flyTeddy,900);
+
+// دفعة دباديب عند بداية الموقع
+for(let i=0;i<5;i++){
+  setTimeout(flyTeddy,i*700);
+}
+
+// لعبة جمع القلوب
+let score=0;
+
+function newHeart(){
+  if(score>=10)return;
+
+  const heart=document.createElement("span");
+  heart.className="heart";
+  heart.textContent="💗";
+
+  heart.onclick=()=>{
+    if(heart.dataset.taken)return;
+
+    heart.dataset.taken="yes";
+    score++;
+
+    document.getElementById("score").textContent=
+      "القلوب: "+score+" / 10";
+
+    heart.remove();
+
+    if(score>=10){
+      document.getElementById("secret").style.display="block";
+
+      document.getElementById("secret").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+      });
+
+      magic();
+    }
+  };
+
+  document.getElementById("hearts").appendChild(heart);
+}
+
+for(let i=0;i<3;i++)newHeart();
+
+</script>
+</body>
+</html>
